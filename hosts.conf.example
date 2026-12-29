@@ -1,0 +1,8 @@
+# Host inventory for the weekly audit.  name|ssh_target|os|notes
+# ssh_target "local" = run on this machine directly (no ssh).
+# Lines starting with # are ignored. Keep `name` stable — it keys the baseline files.
+# Copy this file to hosts.conf and customize it for your own machines (hosts.conf is gitignored).
+my-macbook|local|darwin|Primary laptop (local). Firewall should be on; remote access services should be disabled.
+my-mac-mini|macmini|darwin|Always-on Mac mini over VPN/tailnet (e.g. 100.x.x.x). Note authorized services and sudo policy.
+prod-linux-1|server1|linux|Production server. Note expected public ports, reverse proxy, and Docker services.
+prod-linux-2|server2|linux|Production server. Note authorized service accounts so they are not re-reported as anomalies.

@@ -1,0 +1,11 @@
+# Local host inventory (copy from hosts.conf.example)
+hosts.conf
+
+# Host baseline snapshots (contain local host metadata)
+baselines/*.txt
+baselines/.corrupt/
+
+# OS / Python artifacts
+.DS_Store
+__pycache__/
+*.pyc
