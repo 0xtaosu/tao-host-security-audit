@@ -216,7 +216,7 @@ python3 -c "import json,os;d=json.load(open(os.path.expanduser('~/.claude/settin
 Ready-made MCP enumerator (recurses nested `mcpServers`, redacts env values, prints key names only):
 
 ```bash
-python3 ~/.claude/skills/host-security-audit/scripts/mcp_audit.py
+python3 ~/.claude/skills/tao-host-security-audit/scripts/mcp_audit.py
 ```
 
 Configs it covers — extend the list if the user has other agent clients:
@@ -246,7 +246,7 @@ interleave and silently corrupt the file (seen 2026-09-12: sections duplicated,
 a listener line cut mid-word into the next header).
 
 ```bash
-cd ~/.claude/skills/host-security-audit
+cd ~/.claude/skills/tao-host-security-audit
 D=$(date +%F)
 # local
 bash scripts/baseline.sh > baselines/$(hostname -s)-$D.txt
@@ -282,6 +282,6 @@ Two sections exist because a single probe was not enough:
 Diff on the next run:
 
 ```bash
-cd ~/.claude/skills/host-security-audit/baselines
+cd ~/.claude/skills/tao-host-security-audit/baselines
 ls -1t $(hostname -s)-*.txt | head -2 | tac | xargs diff -u
 ```

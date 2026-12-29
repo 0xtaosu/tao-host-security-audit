@@ -1,5 +1,5 @@
 #!/bin/bash
-# Weekly collector for the host-security-audit skill. READ-ONLY: it snapshots and diffs.
+# Weekly collector for the tao-host-security-audit skill. READ-ONLY: it snapshots and diffs.
 # It never remediates, kills, deletes or reconfigures anything — and must never be taught to.
 #
 #   bash scripts/weekly-scan.sh            # snapshot all hosts, install, print delta digest

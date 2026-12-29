@@ -1,5 +1,5 @@
 ---
-name: host-security-audit
+name: tao-host-security-audit
 description: Read-only forensic security inspection and malware hunt across macOS and Linux hosts (local or remote over SSH). Use when the user asks to 主机安全巡检, 每周巡检, 恶意软件排查, 排查木马/后门/挖矿/窃密, check if a machine is compromised, hunt for persistence, backdoors, privilege escalation, credential stealers, cryptominers, RATs, suspicious LaunchAgents/LaunchDaemons/systemd units/cron, SSH backdoors, malicious npm/python/shell scripts, data exfiltration, or to audit installed Claude skills and MCP servers for malicious code. Also use for the weekly recurring fleet scan and for comparing a host against a stored baseline.
 ---
 

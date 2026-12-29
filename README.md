@@ -1,4 +1,4 @@
-# host-security-audit
+# tao-host-security-audit
 
 Read-only forensic security inspection and malware hunt skill for **macOS** and **Linux** hosts (local or remote over SSH).
 
@@ -36,7 +36,7 @@ Designed for AI coding agents (Claude Code, Codex, etc.) and recurring weekly fl
 1. Link or copy this directory into your agent's skills folder:
 
    ```bash
-   ln -s /path/to/host-security-audit ~/.claude/skills/host-security-audit
+   ln -s /path/to/tao-host-security-audit ~/.claude/skills/tao-host-security-audit
    ```
 
 2. Create your local host inventory:

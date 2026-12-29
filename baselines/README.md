@@ -9,7 +9,7 @@ fingerprints, setuid files, cron, skills, MCP server names and firewall state.
 Diff the two most recent snapshots for a host:
 
 ```bash
-cd ~/.claude/skills/host-security-audit/baselines
+cd ~/.claude/skills/tao-host-security-audit/baselines
 ls -1t <hostname>-*.txt | head -2 | tac | xargs diff -u
 ```
 
