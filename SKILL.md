@@ -89,8 +89,9 @@ Cookbooks: `references/commands.md` (macOS) · `references/commands-linux.md` (L
 9. **Malicious scripts** — npm lifecycle hooks (`preinstall`/`install`/`postinstall`/`prepare`),
    obfuscated JS/Python, dropper patterns, `curl|bash`.
 10. **Browser & wallet** — extension inventory, non-canonical registrations, wallet extensions,
-    Chrome remote-debugging port (`9222` = any local process can drive the browser and read
-    cookies via CDP).
+    local CDP / remote-debugging ports (`9222` or Electron/V8 inspector ports: check HTTP
+    `/json/version` metadata to separate Chrome 144+ UI-gated debugging returning `404` from
+    unauthenticated endpoints returning `webSocketDebuggerUrl` that allow silent same-UID takeover).
 11. **Credential access** — open handles (`lsof`) on cookie stores, `~/.ssh/id_*`, keychain,
     cloud creds. **The decisive stealer test is cross-application access.**
 12. **Shell history & profiles** — `curl|bash`, `base64 -d`, `chmod +s`, `csrutil disable`,

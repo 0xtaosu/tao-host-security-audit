@@ -38,7 +38,19 @@ A 120 s tool timeout kills the command and you lose the partial result.
 `~/.gemini/antigravity/mcp_config.json` failed to parse. It was empty — an unused placeholder, not tampering.
 **Fix:** `stat` the size before reporting a parse failure as suspicious.
 
+### Agent Seatbelt sandboxes make `socketfilterfw` report a false `State = 0`
+Inside a macOS Seatbelt read-only sandbox (used by coding agents' default command runners), `/usr/libexec/ApplicationFirewall/socketfilterfw --getglobalstate` exits `0` and prints `Firewall is disabled. (State = 0)` — and `--listapps` prints `Total number of apps = 0` — on a host where the Application Firewall is actually **enabled (`State = 1`)**.
+**Fix:** never report the macOS firewall as disabled from a sandboxed probe. Re-check on the host outside the sandbox, and inspect `--listapps` for generic runtime interpreters (`node`, `python3`, `ruby`) granted `Allow incoming connections` (which silently exposes any dev server or MCP binding `0.0.0.0`).
+
+### Agent Seatbelt sandboxes break `codesign --verify` trust evaluation
+When a sandbox blocks IPC to `trustd`, `codesign --verify --deep --strict` fails with `invalid signature` or `CSSMERR_TP_NOT_TRUSTED` on completely valid vendor-signed apps.
+**Fix:** run a control in the same environment against a stock Apple binary (`/usr/bin/true`). If `/usr/bin/true` fails trust evaluation too, the probe's trust check is sandbox-blocked — verify on the host outside the sandbox before calling any binary tampered.
+
 ## macOS-specific traps
+
+### Listening on `127.0.0.1:9222` ≠ unauthenticated CDP takeover on Chrome 144+
+Chrome 144+ with `chrome://inspect/#remote-debugging` enabled listens on `127.0.0.1:9222` and writes `DevToolsActivePort`, **without** exposing HTTP discovery (`curl -is http://127.0.0.1:9222/json/version` returns `404 Not Found`) and prompts the user in the browser UI before allowing a new DevTools session. By contrast, `--remote-debugging-port` launches or Electron / Node inspector ports (e.g. `127.0.0.1:9229`, `9230`) that return `200 OK` with `webSocketDebuggerUrl` on `/json/version` without authentication allow silent takeover by any local same-UID process.
+**Fix:** probe `curl -is --max-time 2 http://127.0.0.1:<port>/json/version` (read-only HTTP metadata only — never attach to the WebSocket). Rate UI-gated Chrome `404` listeners as **LOW–MEDIUM** (still recommend a separate browser profile away from wallets and high-value sessions) and unauthenticated `/json/version` endpoints as **MEDIUM–HIGH**.
 
 ### `codesign -v` failing ≠ malicious, and unsigned ≠ malicious
 Clash Verge's privileged helper failed `codesign -v` and a crude loop labelled it `UNSIGNED/INVALID`. It is in fact **signed with a hardened runtime** (`flags=0x10000`); the failure was a benign **resource-manifest mismatch** (bundle resources changed after signing — normal for helpers installed by an updater).

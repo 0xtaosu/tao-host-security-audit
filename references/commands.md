@@ -11,7 +11,9 @@ sw_vers; uname -a; hostname; uptime; id; sysctl -n kern.boottime
 csrutil status                      # SIP
 spctl --status                      # Gatekeeper
 fdesetup status                     # FileVault
-/usr/libexec/ApplicationFirewall/socketfilterfw --getglobalstate --getstealthmode
+/usr/libexec/ApplicationFirewall/socketfilterfw --getglobalstate --getstealthmode --listapps
+# Run OUTSIDE Seatbelt/agent sandboxes (sandboxed socketfilterfw falsely reports State = 0).
+# In --listapps, flag generic interpreters (node, python3, ruby) set to "Allow incoming connections".
 ```
 
 ## 2. Accounts & sessions
@@ -155,7 +157,10 @@ for sp in glob.glob(os.path.expanduser('~/Library/Application Support/Google/Chr
         loc=v.get('location'); name=(v.get('manifest') or {}).get('name','?')
         if loc==4: print('DEV-MODE(unpacked):',eid,name,sp)
 PY
-lsof -nP -iTCP:9222 -sTCP:LISTEN      # Chrome DevTools port bypasses Safe Storage cookie encryption
+lsof -nP -iTCP:9222 -sTCP:LISTEN      # also check any other 127.0.0.1:92xx Electron/Node inspector ports
+# Distinguish Chrome 144+ UI-gated debugging (HTTP 404 on /json/version) from unauthenticated CDP
+# (HTTP 200 with webSocketDebuggerUrl). Metadata probe only — NEVER connect to the WebSocket:
+curl -is --max-time 2 http://127.0.0.1:9222/json/version | head -20
 ls ~/Library/Application\ Support/*/Local\ Extension\ Settings 2>/dev/null
 ```
 
